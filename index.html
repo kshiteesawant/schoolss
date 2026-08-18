@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>e-Biotorium | Pioneer in Bio-Magnetic Therapy & Wellness</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b3c5d;
+            --primary-dark: #07253b;
+            --accent: #00b4d8;
+            --accent-glow: #90e0ef;
+            --secondary: #1d3557;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 30px rgba(11, 60, 93, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 8px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar div span {
+            margin-right: 20px;
+        }
+
+        .top-bar i {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0096c7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 5% 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-glow);
+            filter: blur(150px);
+            opacity: 0.2;
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .hero-card i {
+            font-size: 4rem;
+            color: var(--accent-glow);
+            margin-bottom: 20px;
+        }
+
+        /* Stats Bar */
+        .stats {
+            margin: -50px 5% 60px;
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Section Global */
+        .section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            height: 200px;
+            background: #eef2f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        /* Benefits Section */
+        .benefits-bg {
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-box {
+            padding: 25px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .benefit-box:hover {
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Notice / Disclaimer */
+        .disclaimer-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+            font-size: 0.88rem;
+            color: #856404;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--accent-glow);
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-col a {
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div>
+            <span><i class="fa-solid fa-clock"></i> Mon – Sat: 10:00 AM – 8:30 PM (IST)</span>
+            <span><i class="fa-solid fa-phone"></i> +91 022-50820000</span>
+        </div>
+        <div>
+            <span><i class="fa-solid fa-envelope"></i> ebiotorium@biomagneticmattress.com</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-magnet"></i> e-Biotorium <span>Network</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#benefits">Therapy Benefits</a></li>
+            <li><a href="#about">About Inventor</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <a href="#products" class="btn">Explore Store</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Natural Healing Through Bio-Magnetic Energy</h1>
+            <p>Inventor, Pioneer & World-Wide Exporter of Bio-Magnetic Mattress Pads and Health Solutions. Enhancing natural body blood flow & cellular vitality.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn">View Products</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <i class="fa-solid fa-bed-pulse"></i>
+            <h2>Bio-Magnetic Therapy</h2>
+            <p>Incorporated with high-grade neodymium magnets designed for daily natural wellness & muscular relaxation.</p>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <div class="stats">
+        <div class="stat-item">
+            <h3>18+</h3>
+            <p>Years of Innovation</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Pure Manufacturing</p>
+        </div>
+        <div class="stat-item">
+            <h3>Millions</h3>
+            <p>Of Satisfied Families</p>
+        </div>
+        <div class="stat-item">
+            <h3>Global</h3>
+            <p>Direct Distribution</p>
+        </div>
+    </div>
+
+    <!-- Product Showcase -->
+    <section class="section" id="products">
+        <div class="section-title">
+            <h2>Our Core Product Lines</h2>
+            <p>Designed for daily sleep comfort, natural recovery, and holistic well-being.</p>
+        </div>
+
+        <div class="grid">
+            <!-- Product 1 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://m.media-amazon.com/images/I/91DV7psshxL._AC_SX679_.jpg" alt="Bio-Magnetic Mattress Pad" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">Flagship Product</span>
+                    <h3 class="card-title">Bio-Magnetic Mattress Pad</h3>
+                    <p class="card-text">Quilted cotton pad embedded with high-potency Neodymium magnets to support optimal natural blood circulation during sleep.</p>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://www.thewoolroom.com/cdn/shop/files/US_0105DELWASHPAD-Pad-2.jpg?v=1754501725&width=2000" alt="Semi-Deluxe Mattress Pad" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">Comfort Range</span>
+                    <h3 class="card-title">Semi-Deluxe Mattress Pad</h3>
+                    <p class="card-text">Lightweight, portable, and ergonomically crafted for daily routine support and localized muscular relaxation.</p>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://m.media-amazon.com/images/I/71MuHRcRrZL._AC_SL1500_.jpg" alt="Arm & Anti-Snoring Pads" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">Supporting Gear</span>
+                    <h3 class="card-title">Arm & Anti-Snoring Pads</h3>
+                    <p class="card-text">Targeted bio-magnetic accessories including upper/lower arm support and targeted head pillows.</p>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://static.vecteezy.com/system/resources/previews/047/606/348/non_2x/cow-ghee-isolated-on-transparent-background-free-png.png" alt="Pure Gir Cow Ghee" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <span class="card-tag">Ayurveda & Wellness</span>
+                    <h3 class="card-title">Pure Gir Cow Ghee & Supplements</h3>
+                    <p class="card-text">Nutraceutical and Ayurvedic dietary extensions to elevate cellular energy and overall body stamina.</p>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Benefits Section -->
+    <section class="section benefits-bg" id="benefits">
+        <div class="section-title">
+            <h2>Therapeutic Science & Benefits</h2>
+            <p>How bio-magnetism assists your body's natural nightly recovery system.</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-box">
+                <div class="benefit-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <h3>Enhanced Circulation</h3>
+                <p>Helps stimulate blood flow by interacting with red blood cells, ensuring nutrients reach micro-capillaries smoothly.</p>
+            </div>
+
+            <div class="benefit-box">
+                <div class="benefit-icon"><i class="fa-solid fa-moon"></i></div>
+                <h3>Deeper Sleep Quality</h3>
+                <p>Promotes body relaxation, relieving nightly tension and reducing sleep interruptions naturally.</p>
+            </div>
+
+            <div class="benefit-box">
+                <div class="benefit-icon"><i class="fa-solid fa-bone"></i></div>
+                <h3>Joint & Muscle Relief</h3>
+                <p>Targeted magnetic field alignment helps soothe stiffness, back discomfort, and daily muscular strain.</p>
+            </div>
+
+            <div class="benefit-box">
+                <div class="benefit-icon"><i class="fa-solid fa-battery-full"></i></div>
+                <h3>Recharged Energy</h3>
+                <p>Wake up feeling restored through balanced cellular oxygenation and natural magnetic alignment.</p>
+            </div>
+        </div>
+
+        <div class="disclaimer-box">
+            <i class="fa-solid fa-triangle-exclamation"></i> <strong>Important Usage Note:</strong> 
+            Bio-magnetic products are natural alternative external supporting tools. They are not intended to diagnose, treat, or replace professional medical devices. Individuals with cardiac pacemakers, electronic pumps, or pregnant women should consult their doctor before using magnetic therapy products.
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>e-Biotorium Network Pvt Ltd</h4>
+                <p>Inventor, pioneer researcher, manufacturer, and worldwide exporter of high-grade bio-magnetic mattresses and wellness solutions.</p>
+                <p>Inspired by <strong>Mr. Sagar Joshi</strong> (Founder & Promoter).</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Product Gallery</a></li>
+                    <li><a href="#benefits">Bio-Magnetic Science</a></li>
+                    <li><a href="#contact">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Biomagnetic Mattress</a></li>
+                    <li><a href="#">Semi Deluxe Pad</a></li>
+                    <li><a href="#">Magnetic Footwear</a></li>
+                    <li><a href="#">Pure Gir Cow Ghee</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Head Office</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Sangrila CHS Ltd, Sethia Nagar, 90 Feet Rd, Saki Naka, Mumbai, Maharashtra 400072</p>
+                <p><i class="fa-solid fa-phone"></i> Customer Support: 022-50820000</p>
+                <p><i class="fa-solid fa-envelope"></i> ebiotorium@biomagneticmattress.com</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 biomagneticmattress.com | Designed & Maintained by e-Biotorium Network Pvt. Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Inlined JS from index.js
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        const enquiryForm = document.getElementById("enquiryForm");
+        const formStatus = document.getElementById("formStatus");
+         
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener("click", () => {
+                navLinks.classList.toggle("open");
+            });
+        }
+         
+        if (enquiryForm && formStatus) {
+            enquiryForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const formData = new FormData(enquiryForm);
+                const parentName = formData.get("name");
+                formStatus.textContent = `Thanks ${parentName}, our admissions team will contact you soon.`;
+                enquiryForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
